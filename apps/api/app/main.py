@@ -7,6 +7,10 @@ from app.api.routes.courses import router as courses_router
 from app.api.routes.health import router as health_router
 from app.api.routes.study import router as study_router
 from app.core.config import settings
+from app.database import Base, engine
+
+
+Base.metadata.create_all(bind=engine)
 
 
 app = FastAPI(
