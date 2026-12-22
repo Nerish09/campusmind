@@ -138,6 +138,42 @@ Next.js / React / TypeScript
           Docker
 ```
 
+# Run Locally
+
+You need Docker, Python 3.12, and Node 22.
+
+Database:
+
+```bash
+docker compose up -d postgres
+```
+
+API, from the project root:
+
+```bash
+cd apps/api
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python -m scripts.seed_demo
+pytest
+uvicorn app.main:app --reload
+```
+
+`scripts.seed_demo` replaces everything in the database with demo data. The tests expect that data.
+
+Web, in a second terminal from the project root:
+
+```bash
+cd apps/web
+npm install
+npm run dev
+```
+
+Open http://localhost:3000
+
+---
+
 # Project Structure
 
 ```text

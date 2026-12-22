@@ -34,7 +34,7 @@ export default function AssistantPage() {
       const data = await askAssistant(trimmedMessage);
       setReply(data.reply);
     } catch {
-      setError("CampusMind AI is unavailable right now.");
+      setError("The assistant is unavailable right now.");
     } finally {
       setLoading(false);
     }
@@ -51,8 +51,8 @@ export default function AssistantPage() {
       <main className="dashboard-main">
         <section className="dashboard-header">
           <div>
-            <p className="eyebrow">AI ASSISTANT</p>
-            <h1>Study with CampusMind AI</h1>
+            <p className="eyebrow">ASSISTANT</p>
+            <h1>Study assistant</h1>
             <p className="dashboard-subtitle">
               Ask questions and get help organizing your academic work.
             </p>
@@ -62,7 +62,7 @@ export default function AssistantPage() {
         <section className="assistant-layout">
           <div className="assistant-chat">
             <div className="assistant-message">
-              <p className="card-label">CAMPUSMIND AI</p>
+              <p className="card-label">CAMPUSMIND</p>
               <h2>What are we working on?</h2>
 
               <p>
@@ -85,7 +85,7 @@ export default function AssistantPage() {
 
             {reply && (
               <div className="assistant-response">
-                <p className="card-label">CAMPUSMIND AI</p>
+                <p className="card-label">CAMPUSMIND</p>
                 <p>{reply}</p>
               </div>
             )}
@@ -100,7 +100,7 @@ export default function AssistantPage() {
             <form className="assistant-input" onSubmit={handleSubmit}>
               <input
                 type="text"
-                placeholder="Ask CampusMind anything..."
+                placeholder="Ask what to study next..."
                 value={message}
                 onChange={(event) => setMessage(event.target.value)}
               />
@@ -112,14 +112,14 @@ export default function AssistantPage() {
           </div>
 
           <aside className="assistant-context">
-            <p className="card-label">ACADEMIC CONTEXT</p>
+            <p className="card-label">HOW IT WORKS</p>
 
-            <h2>CampusMind AI</h2>
+            <h2>Based on your data</h2>
 
             <p className="context-note">
-              This version is connected to your FastAPI backend. Next, we can
-              make it use your actual courses, assignments, and study sessions
-              from PostgreSQL when answering.
+              Answers come from simple rules that check your saved courses,
+              assignments, and study sessions. Ask about what to study, what to
+              prioritize, or how your courses are going.
             </p>
           </aside>
         </section>

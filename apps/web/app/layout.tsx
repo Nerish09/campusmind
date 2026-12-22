@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "CampusMind",
-  description: "An AI-powered operating system for college students.",
+  description: "Courses, assignments, and study sessions in one place.",
 };
 
 export default function RootLayout({
