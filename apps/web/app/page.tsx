@@ -1,61 +1,81 @@
+import Link from "next/link";
+
 const features = [
   {
     title: "Courses",
-    description: "Keep classes, deadlines, materials, and study activity organized.",
+    description: "Add your classes and track progress in each one.",
   },
   {
-    title: "Study Intelligence",
-    description: "Turn upcoming work into a clear, prioritized study plan.",
+    title: "Assignments",
+    description: "See what is due, how urgent it is, and what is already done.",
   },
   {
-    title: "AI grounded in your material",
-    description: "Ask questions against your own notes and course documents.",
+    title: "Study sessions",
+    description: "Plan focused time, start a session, and log it when you finish.",
+  },
+  {
+    title: "Study assistant",
+    description:
+      "Ask what to work on next. It answers from your own courses, deadlines, and sessions.",
   },
 ];
 
 export default function Home() {
   return (
-    <main>
-      <nav className="nav">
+    <main className="home">
+      <nav className="home-nav">
         <strong>CampusMind</strong>
-        <span className="badge">Engineering Preview</span>
+        <a href="https://github.com/Nerish09/campusmind">View code</a>
       </nav>
 
-      <section className="hero">
-        <p className="eyebrow">YOUR ACADEMIC COMMAND CENTER</p>
-        <h1>One system for classes, deadlines, studying, and AI.</h1>
-        <p className="subhead">
-          CampusMind is being built to give students a single place to organize
-          academic work and get intelligent help grounded in their own material.
-        </p>
-        <div className="actions">
-          <button>Join the future beta</button>
-          <a href="/dashboard">Explore the product</a>
-        </div>
-      </section>
-
-      <section className="dashboard-preview">
+      <section className="home-hero">
         <div>
-          <span>Today</span>
-          <h2>Good morning.</h2>
-          <p>You have 3 important items coming up.</p>
+          <h1>Know what to work on next.</h1>
+          <p className="home-lead">
+            CampusMind keeps your courses, assignments, and study sessions in one
+            place, then points you to the work that matters most.
+          </p>
+          <Link href="/dashboard" className="home-button">
+            Open the dashboard
+          </Link>
         </div>
-        <div className="priority-card">
-          <small>TOP PRIORITY</small>
-          <strong>Operating Systems — Process Scheduling</strong>
-          <span>Due tomorrow · High priority</span>
+
+        <div className="home-preview">
+          <p className="card-label">TOP PRIORITY</p>
+          <h2>Process Scheduling Lab</h2>
+          <p>Operating Systems, due tomorrow</p>
+
+          <dl>
+            <div>
+              <dt>Study time</dt>
+              <dd>2.2 hours</dd>
+            </div>
+            <div>
+              <dt>Courses</dt>
+              <dd>3 active</dd>
+            </div>
+            <div>
+              <dt>Average progress</dt>
+              <dd>66%</dd>
+            </div>
+          </dl>
+
+          <small>Sample data</small>
         </div>
       </section>
 
-      <section id="features" className="features">
+      <section className="home-features">
         {features.map((feature) => (
           <article key={feature.title}>
-            <span className="dot" />
             <h3>{feature.title}</h3>
             <p>{feature.description}</p>
           </article>
         ))}
       </section>
+
+      <footer className="home-footer">
+        Built by Nerish Lohani with Next.js, TypeScript, FastAPI, and PostgreSQL.
+      </footer>
     </main>
   );
 }
