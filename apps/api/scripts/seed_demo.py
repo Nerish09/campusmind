@@ -1,12 +1,14 @@
 from sqlalchemy import delete
 
-from app.database import SessionLocal
+from app.database import Base, SessionLocal, engine
 from app.models.assignment import Assignment
 from app.models.course import Course
 from app.models.study_session import StudySession
 
 
 def seed_demo_data():
+    Base.metadata.create_all(bind=engine)
+
     db = SessionLocal()
 
     try:
